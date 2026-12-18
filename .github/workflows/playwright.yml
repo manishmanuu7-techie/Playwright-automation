@@ -64,7 +64,7 @@ jobs:
         run: |
           CMD=(npx playwright test "${{ inputs.test_suite }}" "--project=${{ inputs.browser }}")
           echo "Running: ${CMD[*]}"
-          "${CMD[@]}"
+          xvfb-run -a "${CMD[@]}"
 
       - name: Upload Playwright report
         if: always()
