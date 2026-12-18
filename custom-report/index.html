@@ -1,0 +1,157 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Playwright Automation Dashboard</title>
+
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          background: #f4f6f9;
+          padding: 30px;
+          color: #263238;
+        }
+
+        h1 {
+          text-align: center;
+        }
+
+        .cards {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          gap: 15px;
+        }
+
+        .card {
+          background: white;
+          padding: 22px;
+          border-radius: 10px;
+          text-align: center;
+          box-shadow: 0 2px 8px #ddd;
+        }
+
+        .number {
+          font-size: 32px;
+          font-weight: bold;
+        }
+
+        .passed { color: #16a34a; }
+        .failed { color: #dc2626; }
+        .skipped { color: #64748b; }
+        .flaky { color: #d97706; }
+
+        .bar {
+          height: 14px;
+          background: #ddd;
+          border-radius: 10px;
+          overflow: hidden;
+          margin: 10px 0 20px;
+        }
+
+        .fill {
+          height: 100%;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          background: white;
+          margin-top: 20px;
+        }
+
+        th, td {
+          padding: 13px;
+          border-bottom: 1px solid #ddd;
+          text-align: left;
+        }
+
+        th {
+          background: #1e293b;
+          color: white;
+        }
+      </style>
+    </head>
+
+    <body>
+
+      <h1>Playwright Automation Dashboard</h1>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="number">2</div>
+          Total Tests
+        </div>
+
+        <div class="card">
+          <div class="number passed">2</div>
+          Passed
+        </div>
+
+        <div class="card">
+          <div class="number failed">0</div>
+          Failed
+        </div>
+
+        <div class="card">
+          <div class="number skipped">0</div>
+          Skipped
+        </div>
+
+        <div class="card">
+          <div class="number flaky">0</div>
+          Flaky
+        </div>
+
+      </div>
+
+      <h2>Pass Percentage: 100.00%</h2>
+
+      <div class="bar">
+        <div class="fill"
+          style="width:100.00%; background:#16a34a">
+        </div>
+      </div>
+
+      <h2>Fail Percentage: 0.00%</h2>
+
+      <div class="bar">
+        <div class="fill"
+          style="width:0.00%; background:#dc2626">
+        </div>
+      </div>
+
+      <h2>Test Execution Details</h2>
+
+      <table>
+        <tr>
+          <th>Test Case</th>
+          <th>File</th>
+          <th>Status</th>
+        </tr>
+
+        
+      <tr>
+        <td>API login -&gt; capture access token -&gt; reuse Bearer token</td>
+        <td>C:\Users\HP\Desktop\PlaywrightFinalDemo\PlaywrightDemoFinal2\tests\authToken.spec.ts</td>
+        <td class="passed">
+          Passed
+        </td>
+      </tr>
+    
+      <tr>
+        <td>API creates user -&gt; UI login and shopping -&gt; checkout</td>
+        <td>C:\Users\HP\Desktop\PlaywrightFinalDemo\PlaywrightDemoFinal2\tests\ecommerce.spec.ts</td>
+        <td class="passed">
+          Passed
+        </td>
+      </tr>
+    
+
+      </table>
+
+      <p>Execution Status: passed</p>
+
+    </body>
+    </html>
+    

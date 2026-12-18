@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testUsers>
+  <user>
+    <name>Playwright Demo User</name>
+    <password>Test@12345</password>
+    <title>Mrs</title>
+    <birth_date>10</birth_date>
+    <birth_month>5</birth_month>
+    <birth_year>1995</birth_year>
+    <firstname>Monali</firstname>
+    <lastname>Automation</lastname>
+    <company>Demo Company</company>
+    <address1>123 Test Street</address1>
+    <address2>Hinjewadi</address2>
+    <country>India</country>
+    <zipcode>411057</zipcode>
+    <state>Maharashtra</state>
+    <city>Pune</city>
+    <mobile_number>9876543210</mobile_number>
+  </user>
+</testUsers>
