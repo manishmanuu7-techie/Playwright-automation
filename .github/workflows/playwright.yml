@@ -61,7 +61,7 @@ jobs:
 
       - name: Run Playwright tests
         env:
-          Test_env: ${{ inputs.env }}
+          ENV: ${{ inputs.env }}
         run: |
           CMD=(npx playwright test "${{ inputs.test_suite }}" "--project=${{ inputs.browser }}")
           echo "Running: ${CMD[*]}"
