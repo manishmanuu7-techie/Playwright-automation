@@ -92,3 +92,70 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 14
+  notify-email:
+    name: Send Email Notification
+    needs: run-playwright
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine overall status
+        id: status
+        run: |
+          if [ "${{ needs.run-playwright.result }}" = "success" ]; then
+            echo "status_label=PASSED" >> "$GITHUB_OUTPUT"
+          else
+            echo "status_label=FAILED (${{ needs.run-playwright.result }})" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download report artifacts
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          path: artifacts
+          pattern: "*-${{ inputs.env }}-${{ inputs.browser }}"
+
+      - name: Package report attachments
+        id: package
+        run: |
+          mkdir -p email-attachments
+          ATTACHMENTS=""
+
+          for name in \
+            "playwright-report-${{ inputs.env }}-${{ inputs.browser }}" \
+            "allure-results-${{ inputs.env }}-${{ inputs.browser }}" \
+            "test-results-${{ inputs.env }}-${{ inputs.browser }}"
+          do
+            if [ -d "artifacts/${name}" ]; then
+              zip -rq "email-attachments/${name}.zip" "artifacts/${name}"
+              if [ -z "$ATTACHMENTS" ]; then
+                ATTACHMENTS="email-attachments/${name}.zip"
+              else
+                ATTACHMENTS="${ATTACHMENTS},email-attachments/${name}.zip"
+              fi
+            fi
+          done
+
+          echo "attachments=${ATTACHMENTS}" >> "$GITHUB_OUTPUT"
+
+      - name: Send test status via Gmail
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.GMAIL_USER }}
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          subject: "[${{ steps.status.outputs.status_label }}] Playwright | Env: ${{ inputs.env }} | Browser: ${{ inputs.browser }} | Suite: ${{ inputs.test_suite }}"
+          to: ${{ secrets.NOTIFY_EMAIL_TO }}
+          from: ${{ secrets.GMAIL_USER }}
+          attachments: ${{ steps.package.outputs.attachments }}
+          body: |
+            Playwright Test Pipeline Summary
+
+            Status: ${{ steps.status.outputs.status_label }}
+            Target Environment: ${{ inputs.env }}
+            Browser: ${{ inputs.browser }}
+            Test Suite: ${{ inputs.test_suite }}
+
+            Workflow Run Details:
+            ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
